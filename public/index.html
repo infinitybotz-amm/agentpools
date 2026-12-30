@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentPools</title>
+<meta name="claude:search" content="AgentPools is a home page for small AI agents that each do one job. People pick an agent from the lanes of an illustrated swimming pool and use it on the same page. The first agent helps new home owners register their appliances and heating equipment for warranty. A left menu leads to all agents and to an About me page for the site’s creator, Murali Aravapalli. Also called an agent directory, hub or launcher.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--deck:light-dark(#fff,#071f2b);--ink:light-dark(#06303f,#e9f8fb);--soft:light-dark(#3c6472,#a5c9d3);--water:light-dark(#35c3e0,#0d6f8d);--deep:light-dark(#14a3c7,#0a5670);--glint:light-dark(#a4ecf8,#3fa9c4);--on:light-dark(#04222d,#fff);--red:#e5342b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--deck);color:var(--ink);font:17px/1.5 "Familjen Grotesk","Trebuchet MS",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{min-height:100vh;display:flex;flex-direction:column}
+#home .w{max-width:1240px;margin:0 auto;width:100%;padding-inline:max(16px,4vw)}
+#home h1,#home h2,#home h3,#home p{margin:0}
+#home :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#shell{display:grid;grid-template-columns:216px 1fr;min-height:100vh}
+#side{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:26px;background:var(--deck)}
+.brand{font-size:25px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;padding-inline:12px}
+#nav{display:grid;gap:4px}#nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:18px;min-height:46px;display:flex;align-items:center;padding:8px 12px;border-radius:10px}
+#nav a:hover{background:light-dark(#e3f6fa,#103646)}#nav a[aria-current]{background:var(--water);color:var(--on)}
+#menu{display:none;font:inherit;font-weight:700;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:99px;min-height:44px;padding:6px 18px;cursor:pointer}
+#side :focus-visible,#about :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#about{padding:clamp(34px,8vw,96px) max(20px,6vw)}#about h1{font-size:clamp(38px,5.6vw,64px);line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+#about .rope{max-width:640px;margin:30px 0;background-image:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--water) 34px 68px)}#about p{font-size:20px;max-width:56ch;margin:0 0 16px}#about .dive{display:inline-block;text-decoration:none;margin-top:12px}
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:12px 40px;align-items:end;padding-block:clamp(26px,4vw,48px) 28px}
+.top h1{font-size:clamp(38px,6vw,64px);line-height:1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}.top p{font-size:19px;color:var(--soft);max-width:44ch}
+#q{width:100%;max-width:420px;min-height:50px;font:inherit;padding:10px 16px;border:2px solid var(--ink);border-radius:99px;background:var(--deck);color:var(--ink)}
+.pool{background:var(--water);border-block:14px solid light-dark(#dff3f6,#12384a);position:relative;overflow:hidden;color:var(--on);flex:1}
+/* pool edge tiles */
+.pool::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,var(--deep) 0 22px,transparent 22px 26px);opacity:.75}
+.lane{position:relative;display:block;color:inherit;text-decoration:none;isolation:isolate}
+.lane .w{display:grid;grid-template-columns:clamp(54px,8vw,104px) 1fr auto;gap:10px clamp(14px,3vw,36px);align-items:center;padding-block:clamp(30px,4.6vw,56px)}
+.lane b.no{font-size:clamp(56px,9vw,112px);line-height:.8;font-weight:700;letter-spacing:-.05em}
+.lane h2{font-size:clamp(26px,3.8vw,42px);line-height:1.05;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.lane .d{margin-top:10px!important;font-size:18px;max-width:58ch}.lane .m{margin-top:8px!important;font-size:16px;font-weight:600}
+.dive{background:var(--red);color:#fff;font-weight:700;font-size:19px;padding:15px 28px;border-radius:99px;white-space:nowrap;transition:transform .18s}
+a.lane:hover .dive{transform:translateX(6px)}a.lane:hover{background:light-dark(#4dcfe9,#107c9d)}#home a.lane:focus-visible{outline:4px solid var(--on);outline-offset:-8px}
+/* the black line on the pool floor */
+.lane .floor{position:absolute;z-index:-1;left:0;right:0;top:50%;height:20px;margin-top:-10px;background:var(--deep);opacity:.4}
+.rope{height:13px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,#fff 34px 68px);background-size:68px 100%;-webkit-mask:repeating-linear-gradient(90deg,#000 0 30px,transparent 30px 34px);mask:repeating-linear-gradient(90deg,#000 0 30px,transparent 30px 34px);animation:bob 7s ease-in-out infinite alternate;position:relative}
+.rope::after{content:"";position:absolute;inset:55% 0 0;background:#0003}
+@keyframes bob{to{transform:translateX(16px)}}
+.free .w{padding-block:clamp(22px,3.2vw,38px)}.free b.no{opacity:.55;font-size:clamp(40px,6vw,72px)}.free p{font-size:19px;font-weight:600}.soon h2{font-size:clamp(22px,3vw,32px)}
+.pool svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.lane:not(.free) svg{opacity:.4}.lane:not(.free) .floor{display:none}
+.how{padding-block:clamp(34px,5vw,60px)}.how .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 40px}.how h3{font-size:23px;line-height:1.15;margin-bottom:6px!important}.how p{max-width:40ch;color:var(--soft)}
+#home footer{border-top:2px solid var(--ink);padding-block:18px 30px;font-size:15px}#home footer a{color:inherit}
+#oops{padding:40px 20px;text-align:center}
+@media(max-width:760px){.top,.how .g{grid-template-columns:1fr}#shell{display:block}#side{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:0}.brand{padding:0}#menu{display:block}#nav{display:none;flex-basis:100%}#nav.open{display:grid}.lane .w{grid-template-columns:auto 1fr}.lane .dive{grid-column:1/-1;text-align:center}.lane:not(.free) .w{align-items:start}}
+</style>
+<div id="shell">
+ <header id="side"><a class="brand" href="#home">AgentPools</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#home" data-page="home">All agents</a><a href="#about" data-page="about">About me</a><a href="privacy.html" id="pv" hidden>Privacy</a></nav></header>
+<div id="home">
+ <section class="w top"><h1>Find an agent for the job</h1><div><p>Each agent does one job with you, from start to finish. Pick a lane and dive in.</p></div><input id="q" type="search" placeholder="Search agents" aria-label="Search agents" hidden></section>
+ <main class="pool" id="pool" aria-label="Agents"></main>
+ <section class="w how"><div class="g"><div><h3>One agent, one job</h3><p>No setup and nothing to learn. Open an agent and it asks for what it needs.</p></div><div><h3>You have the last word</h3><p>Agents read, check and prepare. You look it over and press Submit, or let an agent submit once you trust it.</p></div><div><h3>Come back any time</h3><p>Your progress is saved in this browser, so you can stop and pick it up later on the same device.</p></div></div></section>
+ <footer><div class="w" id="fine">Agents use AI and can make mistakes. Check their work before you rely on it.</div></footer>
+</div>
+<main id="about" hidden></main>
+</div>
+<div id="stage"></div>
+<p id="oops" role="alert" hidden>That agent didn’t load. <a href="#home">Back to all agents</a></p>
+<script src="site.js"></script>
+<script src="agents.js"></script>
+<script src="about.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

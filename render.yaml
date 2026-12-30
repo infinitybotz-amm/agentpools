@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agentpools
+    runtime: node
+    plan: starter
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/status
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: READS_PER_DAY
+        value: "500"

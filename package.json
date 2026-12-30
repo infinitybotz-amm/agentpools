@@ -1,0 +1,15 @@
+{
+  "name": "agentpools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A home for small agents that each do one job",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch-path=server.js --watch-path=agents --watch-path=public/agents server.js",
+    "test": "node --test"
+  }
+}

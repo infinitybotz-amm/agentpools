@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "AgentPools helper",
+  "version": "1.0.0",
+  "description": "Fills in home appliance registration forms with the answers you checked on AgentPools, page by page. You tick the terms and press Submit.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://localhost/*"], "js": ["bridge.js"], "run_at": "document_start" },
+    { "matches": ["https://register.whirlpool.com/*", "https://maytag.registria.com/*", "https://kitchenaid.registria.com/*", "https://amana.registria.com/*", "https://electrolux.registria.com/*", "https://www.geappliances.com/*", "https://productregistration.carrier.com/*", "https://www.navieninc.com/*"], "js": ["fill.js", "panel.js"], "run_at": "document_idle" }
+  ]
+}
